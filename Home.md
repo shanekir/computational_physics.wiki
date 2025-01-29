@@ -2,4 +2,4 @@ Welcome to the computational_physics wiki!
 
 # Overview
 
-Write a description of the channel
+Channel for Phys-250
