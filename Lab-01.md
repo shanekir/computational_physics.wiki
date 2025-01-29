@@ -3,9 +3,9 @@ blah blah blah
 
 # Overview
 
-# Important figure 
+# Important figures
 
-'''python
+''' python
 I = np.linalg.solve(A,B)
 print("result = ", I)
 
