@@ -5,7 +5,7 @@ blah blah blah
 
 # Important figure 
 
-/// python
+\\\ python
 I = np.linalg.solve(A,B)
 print("result = ", I)
 
@@ -13,4 +13,4 @@ print("result = ", I)
 print(f"I1   = {I[0]:4.1f} Amp")
 print(f"I2   = {I[1]:4.1f} Amp")
 print(f"Itot = {I[2]:4.1f} Amp")
-///
+\\\
