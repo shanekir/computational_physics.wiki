@@ -18,13 +18,30 @@ We also reviewed formatted printing by using Markdown and LateX. These problems 
 
 
 # Overview
-The important parts of the lab were the last few sections: Loops, Functions, and Plotting. These sections synthesized the earlier sections(lists, basic syntax) with the problem solving elements of writing functions. Here is an example of a function we made, and then 
+The important parts of the lab were the last few sections: Loops, Functions, and Plotting. These sections synthesized the earlier sections(lists, syntax, and arithmetic) with the problem solving elements of writing functions. Here is an example of a function we made which we then tested, and multiplied with an array we made.
 ``` python
 def feet2miles (feet):
   """Takes # of feet and returns the equivalent # number of miles"""
 
   return feet/5280
   feet = 100
+
+# This part is for testing the above.
+
+m = feet2miles(5280)
+print(m) # Should be 1
+
+m = feet2miles(1)
+print(m)
+
+m = feet2miles(1000)
+print(m)
+
+myfeet = np.arange(1000,20001,1000)
+print(myfeet)
+
+mymiles = feet2miles(myfeet)
+print(mymiles)
 
 ```
 
