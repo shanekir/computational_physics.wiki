@@ -1,5 +1,5 @@
 # Goals
-We reviewed basic concepts of python such as lists, loops, and functions. We solved basic kinematics problems and graphed them using matplotlib. Here is an example of a function we made, and the graph that accompanied it:
+We reviewed basic concepts of python such as lists, loops, and functions. We solved kinematics problems and graphed them using matplotlib. Here is an example of a function we made, and the graph that accompanied it:
 ``` python
 x = np.linspace(0,5,100)
 y = []
