@@ -37,6 +37,9 @@ print(m)
 m = feet2miles(1000)
 print(m)
 
+# Make an array of values in feet, ranging from 1000 to 20000, in steps of 1000
+# using the np.arange function
+
 myfeet = np.arange(1000,20001,1000)
 print(myfeet)
 
