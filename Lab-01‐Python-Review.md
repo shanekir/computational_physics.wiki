@@ -70,4 +70,6 @@ len(list)
 
 - We solved a kinematics equation based on an object falling from a cliff. The graphs show that the ball hit the ground after 5 seconds, and reached a top speed of 35 m/s downward.
 
+These values are important because they show that our functions are working as we intended them to.
+
 
