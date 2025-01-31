@@ -65,7 +65,7 @@ len(list)
 
 
 
-# Important figures
+# Important Figures
 - Using the function we made to convert feet to miles, we found that 1 foot is equivalent to 0.0001893939393939394 miles, and 1,000 feet is equivalent to 0.1893939393939394 miles.
 
 - We solved a kinematics equation based on an object falling from a cliff. The graphs show that the ball hit the ground after 5 seconds, and reached a top speed of 35 m/s downward.
