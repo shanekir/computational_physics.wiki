@@ -3,6 +3,7 @@ The goal of this lab was to become familiar with the plotting and data visualiza
 
 # Overview
 One important section of this lab was creating a polar plot.
+
 Here is an example of the code to make a polar plot, and the image that accompanied it:
 ``` python
 theta = np.linspace(0,2*np.pi,200)
@@ -23,7 +24,9 @@ ax.grid(True)
 ```
 ![image](https://github.com/user-attachments/assets/393d65fe-a84f-455c-b143-13184cf1fc05)
 
-We also 
+We also learned how to display an outside image from the web. 
+
+Here is the code we used, and the image it displayed:
 
 ``` python
 # code to plot your second image here
@@ -34,6 +37,46 @@ image = image.imread("22.jpg")
 
 plt.imshow(image)
 ```
+![image](https://github.com/user-attachments/assets/5aa0736e-c2bb-4528-b5c1-6032dab92b60)
+
+We reviewed how to plot data using a histogram, and then placed vertical lines on the average value, and standard deviation.
+
+Here is the code and the plot it produced:
+``` python
+plt.figure(figsize=(8,6))
+
+gauss_values = np.random.normal(size=100)
+plt.hist(gauss_values)
+print("average value = {:.2f}".format(np.mean(gauss_values)))
+print("standard deviation = {:.2f}".format(np.std(gauss_values)))
+
+# add code to plot a solid vertical line at the average
+
+plt.axvline(np.mean(gauss_values),color='r')
+
+# add code to plot a solid vertical line at the average + std
+
+#plt.axvline(np.mean(gauss_values)+np.std(gauss_values),color='g')
+
+# add code to plot a solid vertical line at the average - std
+
+#plt.axvline(np.mean(gauss_values)-np.std(gauss_values),color='b')
+
+# you can pick the color, but it should be different from the histogram
+# use plt.axvline()
+
+# add code to plot dotted vertical lines at
+# you can pick the color, but it should be different from the histogram
+# average + std
+# average - std
+plt.axvline(np.mean(gauss_values)+np.std(gauss_values),color='g',linestyle=':')
+plt.axvline(np.mean(gauss_values)-np.std(gauss_values),color='b',linestyle=':')
+
+# once your figure is set, try increasing the sample size
+# what happens to the mean and std as the sample size increases?
+print(" As the sample size increases, the difference between the average value and the standard deviation value also increases")
+```
+![image](https://github.com/user-attachments/assets/40cdb8a6-0f61-49c7-8f94-ad7ffe68daa9)
 
 
 # Important Figures
