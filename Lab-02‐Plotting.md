@@ -80,4 +80,27 @@ print(" As the sample size increases, the difference between the average value a
 
 
 # Important Figures
-b
+We did a comparison of the histogram by varying the sample size. This is important because it shows how increasing the sample size effects the mean value and standard deviation in a histogram. The histogram above had a sample size of 100, here is a sample size of 200: 
+
+![image](https://github.com/user-attachments/assets/b1d86161-fbc2-4da4-a7bc-6eabb7bc6f2a)
+
+We also created a 3D graph. This introduced 3D visualization, and showed how to use projection = '3d'. 
+Here is an example of how we coded the 3D graph, and the visualization that accompanied it:
+
+``` python
+fig = plt.figure()
+
+# keeping the projection = 3d
+# ctreates the 3d plot
+ax = plt.axes(projection = '3d')
+time = np.linspace(0,10)
+x = np.cos(time)
+y = np.sin(time)
+plt.plot(x,y,time)
+
+# add your title here!
+plt.title("Example Plot")
+```
+
+![image](https://github.com/user-attachments/assets/23eec02a-ca09-4b2b-a888-824b06243318)
+
