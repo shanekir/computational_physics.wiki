@@ -1,0 +1,67 @@
+## Goals 
+An ordinary differential equation relates a function to its derivative, which describes how it changes with respect to an independent variable (in this case, time). The goal of this lab was to use a Taylor Expansion and the Euler Method to analyze the half-life of Uranium. A Taylor Expansion expresses a function as an infinite sum of it's derivatives. This is useful when using numerical methods like the Euler Method because it allows us to analyze how a complex function evolves over a certain number of small time steps. The Euler Method can solve ordinary differential equations using the first order Taylor Expansion, this is useful because it provides a way to estimate solutions when analytical solutions are impossible to achieve.
+
+## Overview 
+
+First we created a function that calculated the number of steps, and made arrays for time and the number of nuclei:
+
+``` python
+def initialize(N0,tao,tmax,dt):
+  '''
+  calculate nsteps, make sure nsteps is an integer.
+  '''
+
+  n_steps = int(tmax/dt)
+  t = np.zeros(n_steps)
+  n_nuclei = np.zeros(n_steps)
+  n_nuclei[0] = N0
+  return t,n_nuclei
+```
+We then created a function that utilized the Euler Method to calculate how the number of Uranium atoms declines as a function of time.
+``` python
+def calculate(t,n_nuclei,dt,tau):
+  '''
+calculate n_nuclei[i] and t[i]
+'''
+  for i in range(1,len(t)):
+    n_nuclei[i] =n_nuclei[i-1]-n_nuclei[i-1]/tau*dt
+    t[i] = t[i-1]+dt
+  return t,n_nuclei
+```
+
+For this particular problem an analytical solution exists, so we plotted this versus the values we achieved from our functions, with a time step of 0.05(s).
+
+Here is the code and the plot we achieved:
+``` python
+plt.plot(tp05,np05,'bs')
+plt.xlabel('time')
+plt.ylabel('number of nuclei')
+plt.title('number of nuclei versus time')
+
+# plot the analytic solution using a solid black line
+plt.plot(a,N0*np.exp(-a/tau), color = 'black')
+plt.legend(['dt = 0.05','analytic'])
+```
+![image](https://github.com/user-attachments/assets/c0748d26-c03c-40ed-9bdd-95b57be98ce6)
+
+The values we achieved are pretty close to the analytical solution, as seen on the graph. This is due to the small time step. The greater the time step, the more orders of the Taylor Expansion are being used, which causes more errors to accrue. This is seen in the graph below, where a time step of 0.2(s) deviates farther from the analytical solution than a timestep of 0.5(s) and 0.05(s).
+``` python
+
+plt.plot(tp05,np05,'bs')
+plt.plot(tp2,np2,'r^')
+plt.plot(tp5,np5,'go')
+
+# code to plot the analytic solution
+plt.plot(tp05,N0*np.exp(-tp05/tau), color = 'black')
+
+# include a legend
+plt.legend(['dt = 0.05', 'dt = 0.2', 'dt = 0.5', 'analytic'])
+
+# label your axes
+plt.xlabel('time')
+plt.ylabel('number of nuclei')
+
+# add a title
+plt.title('number of nuclei vs time')
+```
+![image](https://github.com/user-attachments/assets/7f036e33-21c4-4bb3-ae22-9eff3745ac7e)
