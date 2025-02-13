@@ -65,3 +65,4 @@ plt.ylabel('number of nuclei')
 plt.title('number of nuclei vs time')
 ```
 ![image](https://github.com/user-attachments/assets/7f036e33-21c4-4bb3-ae22-9eff3745ac7e)
+
