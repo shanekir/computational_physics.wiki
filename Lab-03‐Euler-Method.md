@@ -29,7 +29,7 @@ calculate n_nuclei[i] and t[i]
   return t,n_nuclei
 ```
 
-For this particular problem an analytical solution exists, so we plotted this versus the values we achieved from our functions, with a time step of 0.05(s).
+For this particular problem an analytical solution exists, however, this problem is a good introduction to solving problems using the Euler Method which is why we solved it both ways. It also gives us an opportunity to see how varying our numerical values effects the output. We plotted the analytical solution versus the values we achieved from our functions, with a time step of 0.05(s).
 
 Here is the code and the plot we achieved:
 ``` python
@@ -65,4 +65,6 @@ plt.ylabel('number of nuclei')
 plt.title('number of nuclei vs time')
 ```
 ![image](https://github.com/user-attachments/assets/7f036e33-21c4-4bb3-ae22-9eff3745ac7e)
+
+In this lab, we modeled air resistance of a bicycle rider by
 
