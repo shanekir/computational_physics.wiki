@@ -66,5 +66,150 @@ plt.title('number of nuclei vs time')
 ```
 ![image](https://github.com/user-attachments/assets/7f036e33-21c4-4bb3-ae22-9eff3745ac7e)
 
-In this lab, we modeled air resistance of a bicycle rider by
+## Air Resistance Lecture
 
+We modeled air resistance of a bicycle rider by utilizing the Euler method. First we created a function to find the acceleration:
+``` python 
+def acc(p,m,v):
+  '''
+  find acceleration given power, mass, and velocity
+  '''
+  a = p/(m*v)
+  return a
+```
+
+Then we made functions to initialize our variables and calculate the time and velocity:
+``` python
+def initialize(v0,tmax,dt):
+  '''
+  find time and velocity arrays
+  '''
+  nsteps = int(tmax/dt)
+  v=np.zeros(nsteps)
+  t=np.zeros(nsteps)
+  v[0]=v0
+
+  return t, v
+
+# your calculate function here
+def calculate(t,v,dt,p,m):
+  '''
+  calculate velocity and time array
+  '''
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + acc(p,m,v[i-1])*dt
+    t[i] = t[i-1]+dt
+  return t, v
+```
+After acquiring our data we plotted it:
+``` python
+P =400
+m =70
+v0 =4
+dt =0.1
+tmax =200
+
+# call initialize and save output as t,v
+t,v = initialize(v0,tmax,dt)
+
+# call calculate, and save output as tnoair,vnoair
+tnoair, vnoair = calculate(t,v,dt,P,m)
+
+
+# plot velocity vs time with a line
+# be sure to label the x and y axes
+# include a legend and figure title
+
+plt.figure()
+plt.plot(tnoair,vnoair)
+plt.xlabel('time (s)')
+plt.ylabel('velocity (m/s)')
+plt.title('Velocity vs Time')
+plt.legend(['no air resistance'])
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/2f5bc885-b86b-4bff-b750-f979bdc70d5f)
+
+
+This gave us a graph that displayed the velocity of the bicycle rider without any air resistance. 
+
+To find how the velocity changed with air resistance, we modified the acceleration and calculate functions by incorporating another variable, B2 (the coefficient of air resistance)
+``` python
+def accel_resist(p,m,v,B2):
+  '''
+  find acceleration given power, mass, velocity, and B2
+  '''
+  a = (p/(m*v)) - (B2/m)*v**2
+  return a
+
+# your calculate_resist function
+def calculate_resist(t,v,dt,p,m,B2):
+  '''
+  calculate velocity and time array
+  '''
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + accel_resist(p,m,v[i-1],B2)*dt
+    t[i] = t[i-1]+dt
+  return t, v
+```
+Finally, we plotted our results and created a graph that displays the bicycle rider's velocity with air resistance and without air resistance.
+
+``` python 
+P = 400
+m = 70
+v0 = 4
+dt = 0.1
+tmax = 200
+rho = 1.225
+C = 0.5
+A = 0.33
+
+# calculate B2
+B2 =(0.5)*C*rho*A
+
+# call intialize from Part 1, save output as tnoair,vnoair
+tnoair, vnoair = initialize(v0,tmax,dt)
+
+# call calculate_resist, save output as tair,vair
+tair, vair = calculate_resist(tnoair,vnoair,dt,P,m,B2)
+
+# calculate the Euler method with no air resistance
+# save output as tnoair, vnoair
+tnoair, vnoair = calculate(tnoair,vnoair,dt,P,m)
+
+# call intialize, save output as tair,vair
+tair, vair = initialize(v0,tmax,dt)
+
+# calculate the Euler method WITH air resistance
+# save output as tair, vair
+tair, vair = calculate_resist(tair,vair,dt,P,m,B2)
+
+
+# plot velocity vs time with a line
+# be sure to label the x and y axes
+# include a legend and figure title
+
+
+###############################################################
+# PLOT YOUR RESULTS
+###############################################################
+
+# open a figure, and make your figure size (6,6)
+plt.figure(figsize=(6,6))
+
+# plot velocity with no air resistance vs time with a solid line
+plt.plot(tnoair,vnoair,label='no air resistance')
+
+# plot velocity with air resistance vs time with a dashed line
+plt.plot(tair,vair,label='air resistance', linestyle = 'dotted')
+
+# be sure to label the x and y axes
+plt.xlabel('time')
+plt.ylabel('velocity')
+
+# include a legend and figure title
+plt.title('velocity vs time')
+plt.legend()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/cd61dc27-c661-461b-9b41-97341a7eeaba)
