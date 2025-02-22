@@ -6,7 +6,8 @@ The main goal of this lab was to gain a deeper understanding of the Euler method
 ## Projectile motion
 Using the Euler Method for 2D Projectile Motion is a bit more complicated than radioactive decay, because we will need to keep track of both the position and velocity versus time in both the x and y direction.
 Here are the equations we will use to do this: 
-''' latex
+
+''' LateX
 x[i] = x[i-1] + vx[i-1]*dt
 vx[i] = vx[i-1] + ax(input_parameters)*dt
 
