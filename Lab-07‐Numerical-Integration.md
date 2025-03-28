@@ -89,4 +89,58 @@ import scipy.integrate
 print(f'The area under the gaussian is {area:.5f}')
 print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
 ```
+![image](https://github.com/user-attachments/assets/6d3ee6ef-4ac1-4585-a0b5-904acdc38cfc)
+
+From this we found that:
+The area under the gaussian is 0.68269
+The accepted value using scipy is 0.68269
+
+Next we calculated the integral for $-2\sigma \le x \le 2\sigma$:
+``` python
+x = np.linspace(-1 * 2, 1 * 2, 100)
+
+mean = 0
+
+sigma = 1
+
+y = mygauss(x, mean, sigma)
+
+area = trap(y, x)
+
+plt.figure()
+plt.plot(x, y)
+plt.show()
+
+import scipy.integrate
+print(f'The area under the gaussian is {area:.5f}')
+print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
+```
+![image](https://github.com/user-attachments/assets/8b0b9228-6c04-4442-8d43-866f4771f994)
+From this we found that:
+The area under the gaussian is 0.95447
+The accepted value using scipy is 0.95447
+
+Then, we calculated the integral for $-3\sigma \le x \le 3\sigma$:
+``` python
+x = np.linspace(-1 * (3), 1 * (3), 100)
+
+mean = 0
+
+sigma = 1
+
+y = mygauss(x, mean, sigma)
+
+area = trap(y, x)
+
+plt.figure()
+plt.plot(x, y)
+plt.show()
+
+import scipy.integrate
+print(f'The area under the gaussian is {area:.5f}')
+print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
+```
+![image](https://github.com/user-attachments/assets/0cae3f2a-d566-45f7-912d-b52b904d0201)
+From this we found that:
+
 
