@@ -186,6 +186,10 @@ The area under the gaussian is 0.68267
 The accepted value using scipy is 0.6826
 
 ## Part 4: Calculating Area Using Monte Carlo
+Finally, 
+``` python
+The area under the gaussian is 0.68267
+The accepted value using scipy is 0.6826
 
 
 
