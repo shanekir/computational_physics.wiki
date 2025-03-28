@@ -92,6 +92,7 @@ print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
 ![image](https://github.com/user-attachments/assets/6d3ee6ef-4ac1-4585-a0b5-904acdc38cfc)
 
 From this we found that:
+
 The area under the gaussian is 0.68269
 The accepted value using scipy is 0.68269
 
@@ -117,6 +118,7 @@ print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
 ```
 ![image](https://github.com/user-attachments/assets/8b0b9228-6c04-4442-8d43-866f4771f994)
 From this we found that:
+
 The area under the gaussian is 0.95447
 The accepted value using scipy is 0.95447
 
@@ -142,5 +144,50 @@ print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
 ```
 ![image](https://github.com/user-attachments/assets/0cae3f2a-d566-45f7-912d-b52b904d0201)
 From this we found that:
+
+The area under the gaussian is 0.99729
+The accepted value using scipy is 0.99729
+
+## Part 3: Using Python Built-In Functions
+
+In Part 3 we used scipy.integrate.trapezoid to perform the integration:
+``` python
+# set up x and y arrays for the half circle
+x = np.linspace(-2, 2, 100)
+y = mycircle(x)
+area4 = trap(y,x)
+
+# call scipy.integrate.trapezoid to perform the integration
+scipy.integrate.trapezoid(y,x)
+
+# print your result and the expected answer in a formatted print statement
+print(f'The area under the circle is {area4:.5f}')
+print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
+
+# set up x and y arrays for the gaussian
+x = np.linspace(-1, 1, 100)
+y = mygauss(x, 0, 1)
+area5 = trap(y,x)
+
+# call scipy.integrate.trapezoid to perform the integration between $-1\sigma \le x \le 1\sigma$.
+scipy.integrate.trapezoid(y,x)
+
+# print your result and the expected answer in a formatted print statement
+print(f'The area under the gaussian is {area5:.5f}')
+print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
+```
+
+From this we found that the values were identical:
+
+The area under the circle is 6.27644
+The accepted value using scipy is 6.27644
+
+The area under the gaussian is 0.68267
+The accepted value using scipy is 0.6826
+
+## Part 4: Calculating Area Using Monte Carlo
+
+
+
 
 
