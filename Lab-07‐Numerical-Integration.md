@@ -1,5 +1,5 @@
 # Goals 
-The goal of this lab was to use the trapezoid method to solve integrals. We wrote a function to that integrates using the trapezoid method, then compared it to python's built-in numerical integrators.
+The goal of this lab was to use the trapezoid method to solve integrals. We wrote a function that integrates using the trapezoid method, then compared it to python's built-in numerical integrators.
 
 # Overview 
 
@@ -17,7 +17,7 @@ def trap(y, x):
   return sum
 ```
 ### Area Under Half Circle
-Next, we wrote a function that return the y value of a circle given its radius:
+Next, we wrote a function that returns the y value of a circle given its radius:
 ``` python
 def mycircle(x, r=2):
   '''
@@ -25,7 +25,7 @@ def mycircle(x, r=2):
   '''
   return np.sqrt(r**2 - x**2)
 ```
-We then used both of these function to calculate the area under the circle:
+We then used both of these functions to calculate the area under the circle:
 ``` python
 x = np.linspace(-2, 2, 100)
 y = mycircle(x)
@@ -35,14 +35,14 @@ area = trap(y, x)
 print(f'The area under the circle is {area:.5f}')
 ```
 ### Accuracy of the Integral 
-We calculated the percent error of data:
+We calculated the percent error of our data, which was 0.11%:
 ``` python 
 accepted_value = np.pi * 2**2 / 2
 percent_error = (accepted_value - area) / accepted_value * 100
 print(f'The percent error is {percent_error:.2f}%')
 ```
 ### Impact of the Spacing of the X Array
-The percent error is 0.11%. In an attempt to decrease this value, we increased the spacing of our x array. This decreased our percent error to 0.00%
+In an attempt to decrease this value, we increased the spacing of our x array. This decreased our percent error to 0.00%
 ``` python
 x = np.linspace(-2, 2, 1000)
 y = mycircle(x)
@@ -53,7 +53,7 @@ accepted_value = np.pi * 2**2 / 2
 percent_error = (accepted_value - area) / accepted_value * 100
 print(f'The percent error is {percent_error:.2f}%')
 ```
-This decreased our percent error to 0.00%. We were able to deduce from this that the accuracy of the integral becomes less accurate as the step size in the x direction decreases.
+We were able to deduce from this that the accuracy of the integral becomes less accurate as the step size in the x direction decreases.
 
 ## Part 2: Integral of the Gaussian Distribution
 The Gaussian function is:
@@ -91,6 +91,7 @@ print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
 ```
 ![image](https://github.com/user-attachments/assets/6d3ee6ef-4ac1-4585-a0b5-904acdc38cfc)
 
+
 From this we found that:
 
 The area under the gaussian is 0.68269
@@ -117,6 +118,7 @@ print(f'The area under the gaussian is {area:.5f}')
 print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
 ```
 ![image](https://github.com/user-attachments/assets/8b0b9228-6c04-4442-8d43-866f4771f994)
+
 From this we found that:
 
 The area under the gaussian is 0.95447
@@ -143,6 +145,7 @@ print(f'The area under the gaussian is {area:.5f}')
 print(f'The accepted value using scipy is {scipy.integrate.trapezoid(y,x):.5f}')
 ```
 ![image](https://github.com/user-attachments/assets/0cae3f2a-d566-45f7-912d-b52b904d0201)
+
 From this we found that:
 
 The area under the gaussian is 0.99729
@@ -186,10 +189,42 @@ The area under the gaussian is 0.68267
 The accepted value using scipy is 0.6826
 
 ## Part 4: Calculating Area Using Monte Carlo
-Finally, 
+We then wrote a function that utilized the Monte Carlo method to visualize our data:
 ``` python
-The area under the gaussian is 0.68267
-The accepted value using scipy is 0.6826
+def mcintegrate(r, visualize=False):
+    '''
+    Integrate using the monte carlo method
+    '''
+    x = np.random.uniform(-r, r, 3000)
+    y = np.random.uniform(0, r, 3000)
+    fx = np.linspace(-r,r,1000)
+    fy = np.sqrt(r**2 - fx**2)
+
+    I = 0
+    A = 0
+
+    for i in range(len(x)-1):
+      if y[i] <= np.sqrt(r**2-x[i]**2):
+        I+=1
+        if visualize == True:
+          plt.plot(x[i],y[i],'bo')
+      else:
+          if visualize == True:
+            plt.plot(x[i],y[i],'ro')
+
+    A = I/len(x) * (2 * r**2)
+    plt.plot(fx,fy,'k-')
+    plt.title(f'The area is {A}')
+    return A
+```
+Finally, we called the function which produced this plot:
+``` python
+mcintegrate(2, visualize = True)
+```
+![image](https://github.com/user-attachments/assets/d86fe112-f971-48c9-944f-bd6b6329c87f)
+
+
+
 
 
 
