@@ -182,9 +182,213 @@ plt.show()
 ![image](https://github.com/user-attachments/assets/57f31515-76e5-46c9-82a9-0960aa7f1be8)
 
 ## Part 5: Analyzing Sound of Musical Instruments
+First, we imported the sound files for a piano and trumpet playing the same note, and plotted the waveform.
+``` python
+# wget files
+!wget http://www-personal.umich.edu/~mejn/cp/data/piano.txt
+!wget http://www-personal.umich.edu/~mejn/cp/data/trumpet.txt
 
 
+# load files
+piano = np.loadtxt('piano.txt')
+trumpet = np.loadtxt('trumpet.txt')
 
+# plot the waveforms
+plt.figure()
+
+plt.subplot(2,1,1)
+plt.plot(piano)
+plt.title('Piano')
+
+plt.subplot(2,1,2)
+plt.plot(trumpet)
+plt.title('Trumpet')
+
+plt.tight_layout()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/a27a3c16-91bb-4e2c-a993-fb8d35cf7260)
+
+Then we fed both through the rfft function, and plotted the Fourier Transforms:
+``` python
+# compute the Fourier transform of the piano data using rfft
+# save the results as Ypiano
+Ypiano = np.fft.rfft(piano)
+
+# set Ppiano to the absolute value of Ypiano
+Ppiano = np.abs(Ypiano)
+
+# compute the Fourier transform of the trumpet data using rfft
+# save the results as Ytrumpet
+Ytrumpet = np.fft.rfft(trumpet)
+
+# set Ptrumpet to the absolute value of Ytrumpet
+Ptrumpet = np.abs(Ytrumpet)
+
+# calculate the time array
+timearr = np.arange(len(piano))/44100
+
+# calculate dt
+dt = timearr[1] - timearr[0]
+
+# calculate the frequency array
+# convert the output from rfft to a frequency spectrum
+freq = np.fft.rfftfreq(len(piano), d = dt)
+
+# plot power vs frequency for piano
+plt.figure(figsize=(10,5))
+
+plt.subplot(1,2,1)
+plt.plot(freq, Ppiano)
+plt.title('Piano')
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+
+# plot power vs frequency for trumpet
+plt.subplot(1,2,2)
+plt.plot(freq, Ptrumpet)
+plt.title('Trumpet')
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+
+plt.tight_layout()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/9fb7d2e1-876e-4863-82fd-e6748f30f431)
+
+Based on the frequency spectra, we can deduce the instruments are playing the same note. They are likely playing middle C, which is within the audible range.
+
+# Lab 08 Part 2: More FFTs
+
+## Part 1: Code Your Own FFT
+First we made our own version of the discrete Fourier Transform
+``` python
+# your function here
+def dft(y):
+  """
+  PARAMETERS
+  y: array giving amplitude at evenly spaced time intervals
+
+  RETURN
+  c: fourier coefficients
+
+  """
+  # you can copy code from the slides
+  from numpy import zeros
+  from cmath import exp,pi
+
+  N = len(y)
+  c = np.zeros((N//2+1),complex)
+
+  for n in range(N//2+1):
+    for m in range(N):
+      c[n] += y[m]*exp(-2j*pi*m*n/N)
+
+  return c
+```
+We built another sumwave and passed it through our function:
+``` python
+# rebuild sum of 3 cosine waves here
+om = np.array([np.pi,2*np.pi,4*np.pi])
+Twave = 2*np.pi/om
+print(Twave)
+amp = [0.5,1,0.75]
+phi = [np.pi/2,np.pi,3*np.pi/2]
+phi = np.zeros(len(om))
+t = np.linspace(0,4,100)
+plt.figure()
+sumwave = np.zeros(len(t))
+for i,o in enumerate(om):
+  y = amp[i]*np.cos(om[i]*t+phi[i])
+  sumwave += y
+  plt.plot(t,y,label=f"cos wave {i}")
+plt.plot(t,sumwave,lw='3',color='k',ls='-',label='Sum',alpha=0.5)
+
+plt.legend()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/4765f450-b0af-45cf-8e2a-7b9b9de16eee)
+``` python
+# pass your y array into your dft function
+Y = dft(sumwave)
+# compare the output from your function with the output from np.fft.rfft
+# plot the absolute value of the frequency spectrum for both
+# plot your results using points
+
+plt.figure()
+
+plt.plot(np.abs(Y), 'co', markersize=5 )
+plt.plot(np.abs(np.fft.rfft(sumwave)), 'bo', markersize=10, mfc = 'None' )
+plt.xlabel('Frequency')
+plt.ylabel('Amplitude')
+plt.title('dft vs np.fft.rfft')
+
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/c139f58a-283f-42b6-a486-6ffb12f094c2)
+
+``` python 
+#time how long it takes the dft function to run
+%time a = dft(sumwave)
+```
+
+CPU times: user 21.8 ms, sys: 1.03 ms, total: 22.8 ms
+Wall time: 23.6 ms
+
+``` python
+# time how long it takes the fft fuction to run
+%time b = np.fft.rfft(sumwave)
+```
+
+CPU times: user 116 µs, sys: 0 ns, total: 116 µs
+Wall time: 122 µs
+
+From this we see that the functions are both accurate, but the fft function is faster.
+
+## Part 2: The Inverse Fourier Transform
+
+``` python
+Y = np.fft.rfft(sumwave)
+Yinv = np.fft.irfft(Y)
+
+# your plot here
+
+plt.figure()
+
+plt.plot(sumwave, label = 'Original')
+plt.plot(Yinv, 'ko', label = 'Inverse')
+plt.title('Original vs Inverse')
+plt.xlabel('Time')
+plt.ylabel('Amplitude')
+
+plt.legend()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/f66165b2-32ad-4e0f-b538-cfd7a2dd201f)
+
+Again, this plot shows that inverse of the Fourier Transform is the same as the original wave.
+
+## Part 4: Read in wav file and analyze it
+
+In part 4 we explored how wave combinations can produce different timbers for different instruments.
+``` python
+from IPython.display import Audio,display
+
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav'
+url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav'
+
+Audio(url=url)
+
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav -O pianoC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav -O trumpetC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav -O violinC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav -O fluteC4.wav
+
+from scipy.io import wavfile
+
+samplerate, signal = wavfile.read('trumpet-C4 (2).wav')
 
 
 
