@@ -390,5 +390,102 @@ from scipy.io import wavfile
 
 samplerate, signal = wavfile.read('trumpet-C4 (2).wav')
 
+Audio(data=signal, rate=samplerate)
+```
+Then we plotted the audio data:
+``` python
+# here is an example of how to plot the violin data
+N = len(signal)
+T = 1/samplerate
+t = N/samplerate # length of recording
+t_array = np.arange(0,t,T)
+plt.plot(t_array,signal)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+plt.title("trumpet")
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/de9420de-9ef1-4e1a-adc8-6f5ac38919ec)
+
+Then we compared and plotted a trumpet, flute, piano, and violin.
+``` python
+samplerate1, signal1 = wavfile.read('flute-C4 (1).wav')
+samplerate2, signal2 = wavfile.read('piano-C4 (1).wav')
+samplerate3, signal3 = wavfile.read('violin-C4 (1).wav')
+
+N = len(signal1)
+T = 1/samplerate1
+t = N/samplerate1 # length of recording
+t_array1 = np.arange(0,t,T)
+
+N = len(signal2)
+T = 1/samplerate2
+t = N/samplerate2 # length of recording
+t_array2 = np.arange(0,t,T)
+
+N = len(signal3)
+T = 1/samplerate3
+t = N/samplerate3 # length of recording
+t_array3 = np.arange(0,t,T)
+
+# compare all 4 audio files in one figure with 4 rows and 1 column
+
+plt.figure(figsize=(10,10))
+plt.subplot(4,1,1)
+plt.plot(t_array,signal)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+plt.title("trumpet")
+
+plt.subplot(4,1,2)
+plt.plot(t_array1,signal1)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+plt.title("flute")
+
+plt.subplot(4,1,3)
+plt.plot(t_array2,signal2)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+plt.title("piano")
+
+plt.subplot(4,1,4)
+plt.plot(t_array3,signal3)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+plt.title("violin")
+
+plt.tight_layout()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/bc531eaf-87c4-462e-ab3c-c0b1b8881389)
+
+Finally we plotted the Fourier Transform for each instrument:
+``` python
+# plot the output from fft (plot power versus frequency) for all 4 instruments
+plt.figure(figsize=(8,8))
+
+for i in range(4):
+  samplerate, signal = wavfile.read(['flute-C4 (1).wav','piano-C4 (1).wav','trumpet-C4 (2).wav','violin-C4 (1).wav'][i])
+
+  N = len(signal)
+  T = 1/samplerate
+  t = N/samplerate
+  t_array = np.arange(0,t,T)
+  Y = np.fft.rfft(signal)
+  frequency = np.fft.rfftfreq(N, d = T)
+
+  plt.subplot(4,1,i+1)
+  plt.plot(frequency[:N//2+1],np.abs(Y[:N//2+1]))
+  plt.xlabel("frequency (Hz)")
+  plt.ylabel("amplitude")
+  plt.title(['flute','piano','trumpet','violin'][i])
+
+plt.tight_layout()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/c233ee69-97ac-4453-b6e4-da0477567abb)
+
+
 
 
