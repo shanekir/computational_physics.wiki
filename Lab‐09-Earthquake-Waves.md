@@ -34,3 +34,47 @@ mag8_eq = np.sum(equakes['mag'] == 8)
 answer = mag8_eq / total_eq
 print(answer)
 
+mybins=np.arange(2,9,0.5)
+
+plt.hist(equakes['mag'], bins= mybins)
+plt.xlabel('magnitude')
+plt.ylabel('number of earthquakes')
+plt.title('Earthquakes from 1984-1986')
+plt.yscale('log')
+```
+![image](https://github.com/user-attachments/assets/af0e3c8f-cc09-4cdb-a84b-c74c47fc93a4)
+
+This plot shows that earthquakes with a magnitude of 8, like the one that occurred in Mexico City in 1985, are very rare. The likelihood of a magnitude 8 earthquake is 0.0001%.
+
+## Part 2: Analyze the Seismic Waves
+We read in another data set for Part 2 which contained the seismic data of the earthquake that occurred in Mexico City in 1985:
+``` python
+!wget https://facultyweb.siena.edu/~rfinn/teaching/phys250/mex1985_waveform.csv
+
+from astropy.table import Table
+waveform = Table.read('mex1985_waveform.csv')
+print(waveform)
+```
+We then plotted the amplitude of acceleration, velocity, and displacement versus time:
+``` python
+plt.figure(figsize=(10,10))
+plt.subplot(3,1,1)
+plt.plot(waveform['time'], waveform['accel'])
+plt.xlabel('time (s)')
+plt.ylabel('acceleration (cm/s^2)')
+plt.title('Waveform Plot')
+
+plt.subplot(3,1,2)
+plt.plot(waveform['time'], waveform['vel'])
+plt.xlabel('time (s)')
+plt.ylabel('velocity (cm/s)')
+
+plt.subplot(3,1,3)
+plt.plot(waveform['time'], waveform['displ'])
+plt.xlabel('time (s)')
+plt.ylabel('displacement (cm)')
+
+plt.tight_layout()
+plt.show()
+
+
