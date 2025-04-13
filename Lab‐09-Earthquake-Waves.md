@@ -76,5 +76,11 @@ plt.ylabel('displacement (cm)')
 
 plt.tight_layout()
 plt.show()
+```
+![image](https://github.com/user-attachments/assets/c5d90283-8c40-4a05-a3ec-3c299da2242d)
+
+The figure displays oscillations with a period of approximately three seconds.
+
+
 
 
