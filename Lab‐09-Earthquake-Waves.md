@@ -55,7 +55,7 @@ from astropy.table import Table
 waveform = Table.read('mex1985_waveform.csv')
 print(waveform)
 ```
-We then plotted the amplitude of acceleration, velocity, and displacement versus time:
+We then plotted the amplitude of acceleration, velocity, and displacement versus time. We also made a second version of the plot which focused on the dominant frequencies:
 ``` python
 plt.figure(figsize=(10,10))
 plt.subplot(3,1,1)
@@ -80,6 +80,88 @@ plt.show()
 ![image](https://github.com/user-attachments/assets/c5d90283-8c40-4a05-a3ec-3c299da2242d)
 
 The figure displays oscillations with a period of approximately three seconds.
+
+Next, we plotted the Fourier spectrum of the acceleration, velocity, and displacement data:
+``` python
+N = len(waveform)
+dt = waveform['time'][1] - waveform['time'][0]
+frequencies = np.fft.rfftfreq(N, d=dt)
+
+Y_accel = np.fft.rfft(waveform['accel'])
+Y_vel = np.fft.rfft(waveform['vel'])
+Y_displ = np.fft.rfft(waveform['displ'])
+
+plt.figure(figsize=(10,10))
+
+plt.subplot(3,1,1)
+plt.plot(frequencies, np.abs(Y_accel))
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+plt.title('Acceleration Spectrum')
+
+plt.subplot(3,1,2)
+plt.plot(frequencies, np.abs(Y_vel))
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+plt.title('Velocity Spectrum')
+
+plt.subplot(3,1,3)
+plt.plot(frequencies, np.abs(Y_displ))
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+plt.title('Displacement Spectrum')
+
+plt.tight_layout()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/edd3fa72-96b1-4e3f-90bc-b0f09762096c)
+``` python
+plt.figure(figsize=(10, 10))
+
+plt.subplot(3, 1, 1)
+plt.plot(frequencies, np.abs(Y_accel))
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+plt.title('Acceleration')
+plt.xlim(0, 0.75)
+
+plt.subplot(3, 1, 2)
+plt.plot(frequencies, np.abs(Y_vel))
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+plt.title('Velocity')
+plt.xlim(0, 0.75)
+
+plt.subplot(3, 1, 3)
+plt.plot(frequencies, np.abs(Y_displ))
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+plt.title('Displacement')
+plt.xlim(0, 0.75)
+
+plt.tight_layout()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/035be7a6-7865-4e04-a805-a987a0d877d0)
+
+From these figures we see that the maximum amplitude is around 0.5 Hz, and the peak is the same for acceleration, velocity, and displacement. The Fourier spectrum typically shows large amplitudes between 0.1 and 0.6 Hz. The period range is approximately two to five seconds.
+
+## Part 3: Recommending Changes in Construction Practices
+In Part 3 we used the scaling relation between resonant frequency/period to determine which structures are at risk:
+
+$f_0 = \frac{10}{N_{stories}}$ or $T_0 = 0.1 N_{stories}$
+
+``` python
+Tmin = 2
+Tmax = 5
+
+Nstories_min = Tmin / 0.1
+Nstories_max = Tmax / 0.1
+
+print(f"Buildings from {Nstories_min} to {Nstories_max} stories are at risk.")
+``` 
+We found that if another similar earthquake struck Mexico City, buildings between fifteen and fifty stories would resonate. To prevent this, I would recommend buildings of this size to be build with damping systems. These could shift the resonant frequency of the buildings away from the frequency of earthquakes.
+
 
 
 
